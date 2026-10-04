@@ -4,9 +4,10 @@ import {
   CardContent,
   CardHeader,
   CardTitle
-} from "@/components/ui/card";
+  } from "@/components/ui/card";
 
 import {z} from "zod";
+import {zodResolver} from "@hookform/resolvers/zod";
 import {useForm} from "react-hook-form";
 import { FcGoogle } from "react-icons/fc";
 import { FaFacebook } from "react-icons/fa";
@@ -14,12 +15,20 @@ import { FaGithub } from "react-icons/fa";
 import{Separator} from "@/components/ui/separator";
 import { DottedSeparator } from "@/components/dotted-separator";
 import { Input } from "@/components/ui/input";
-  const formSchema = z.object({
+import { Button } from "@/components/ui/button";
+   const formSchema = z.object({
     email: z.string().email("Invalid email address"),
     password: z.string().min(5, "Password must be at least 5 characters long").max(20, "Password must be at most 20 characters long")
   });
-import { Button } from "@/components/ui/button";
-  export const SignInCard = () => {
+
+  export const SignInCard = () => { 
+    const form = useForm<z.infer<typeof formSchema>>({
+      resolver: zodResolver(formSchema),
+      defaultValues: {
+        email: "",
+        password: ""
+      },
+    });
   return (
     <Card className="w-full h-full md:w-[487px] border-none shadow-none">
 
