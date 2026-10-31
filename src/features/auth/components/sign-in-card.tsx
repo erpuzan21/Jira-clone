@@ -5,7 +5,6 @@ import {
   CardHeader,
   CardTitle
   } from "@/components/ui/card";
-
 import {z} from "zod";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {useForm} from "react-hook-form";
@@ -14,8 +13,16 @@ import { FaFacebook } from "react-icons/fa";
 import { FaGithub } from "react-icons/fa";
 import{Separator} from "@/components/ui/separator";
 import { DottedSeparator } from "@/components/dotted-separator";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";  
 import { Button } from "@/components/ui/button";
+import { 
+  Form, 
+  FormItem, 
+  FormControl,
+  FormMessage,
+  FormField,
+} from "@/components/ui/form";
+
    const formSchema = z.object({
     email: z.string().email("Invalid email address"),
     password: z.string().min(5, "Password must be at least 5 characters long").max(20, "Password must be at most 20 characters long")
@@ -45,7 +52,8 @@ import { Button } from "@/components/ui/button";
       </div>
 
       <CardContent className="p-7">
-        <form className="space-y-4">
+        
+         <form className="space-y-4">
 
           <Input
             required
@@ -69,8 +77,8 @@ import { Button } from "@/components/ui/button";
           <Button disabled={false} type="submit" className="w-full">
             Login
           </Button>
-
-        </form>
+       
+           </form>
       </CardContent>
           <div className="">
             <Separator />
